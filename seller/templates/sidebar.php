@@ -124,7 +124,6 @@
         </div>
 
         <?php renderMenu('pesanan.php', 'Pesanan Saya', 'file-list-3', $is_verified); ?>
-        <?php renderMenu('pengembalian.php', 'Pengembalian', 'refund-2', $is_verified); ?>
 
         <div class="px-4 mb-2 mt-6">
             <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Produk</span>

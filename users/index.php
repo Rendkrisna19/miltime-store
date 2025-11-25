@@ -305,7 +305,6 @@ $userProfileImg = $_SESSION['profile_img'] ?? null;
                             <?php endif; ?>
                             
                             <div class="absolute bottom-0 left-0 w-full bg-black/10 h-6"></div>
-                            <img src="https://deo.shopeemobile.com/shopee/shopee-pcmall-live-sg/productdetailspage/4c26a57582b1c60d7045.png" class="absolute bottom-0 left-0 h-6 w-full object-contain object-left p-1" alt="Overlay">
                         </div>
 
                         <div class="p-2 flex flex-col flex-grow">

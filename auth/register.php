@@ -76,9 +76,9 @@ if (isset($_POST['register'])) {
             <div class="hidden md:flex flex-col items-center justify-center w-1/2 text-white pt-20 sticky top-20">
                 <div class="flex flex-col items-center">
                     <i class="bi bi-bag-fill text-[180px] drop-shadow-lg"></i>
-                    <div class="absolute mt-[70px] font-bold text-shopee-primary text-6xl tracking-tighter">M</div>
-                    <h1 class="text-4xl font-bold mt-4 tracking-wide drop-shadow-md">Miltime</h1>
-                    <p class="text-lg mt-2 font-medium opacity-90">Platform Belanja Kue Terbaik</p>
+                    <div class="absolute mt-[70px] font-bold text-shopee-primary text-9xl py-4 tracking-tighter">M</div>
+                    <h1 class="text-4xl font-bold mt-4 tracking-wide drop-shadow-md">Miltime Store</h1>
+                    <p class="text-lg mt-2 font-medium opacity-90">Platform Belanja Online Terbaik kedua, Yang Pertama Shoppe</p>
                 </div>
             </div>
 

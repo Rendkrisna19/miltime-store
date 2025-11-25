@@ -6,14 +6,10 @@ require_once '../config/database.php';
 // --- DATA ANALITIK SUPER ADMIN ---
 
 // 1. Total Omzet Gross (GMV - Gross Merchandise Value)
-// Total uang yang berputar di platform (sebelum potongan)
 $stmt_gmv = $conn->query("SELECT SUM(grand_total) FROM orders WHERE status = 'completed'");
 $gmv = $stmt_gmv->fetchColumn() ?? 0;
 
 // 2. Total Pendapatan Bersih Admin (Komisi Aplikasi)
-// Kita hitung dari log 'in' di shop_balance_logs, tapi karena log itu mencatat saldo masuk ke TOKO,
-// Maka pendapatan Admin adalah (GMV - Saldo Masuk Toko).
-// ATAU lebih akurat: Hitung 5% dari total sales completed.
 $commission_rate = 5; // 5%
 $admin_revenue = $gmv * ($commission_rate / 100);
 
@@ -25,7 +21,7 @@ $total_shops = $stmt_shops->fetchColumn();
 $stmt_wd = $conn->query("SELECT COUNT(*) FROM withdrawals WHERE status = 'pending'");
 $pending_wd = $stmt_wd->fetchColumn();
 
-// 5. Top 5 Toko Terlaris (Berdasarkan Total Penjualan Selesai)
+// 5. Top 5 Toko Terlaris
 $stmt_top_shops = $conn->query("
     SELECT s.name, s.image, SUM(o.grand_total) as omzet, COUNT(o.id) as total_order
     FROM shops s
@@ -40,17 +36,17 @@ $stmt_top_shops = $conn->query("
 $top_shops = $stmt_top_shops->fetchAll(PDO::FETCH_ASSOC);
 
 // 6. Transaksi Terbaru Sistem (Global)
+// PERBAIKAN DI SINI: Mengganti ANY_VALUE() dengan MAX() agar kompatibel
 $stmt_recent = $conn->query("
     SELECT o.*, 
-           ANY_VALUE(u.name) as customer_name, 
-           ANY_VALUE(s.name) as shop_name 
+           u.name as customer_name, 
+           MAX(s.name) as shop_name 
     FROM orders o
     JOIN users u ON o.user_id = u.id
-    -- Kita perlu join ke shop via item pertama untuk tahu ini order toko mana
     JOIN order_items oi ON o.id = oi.order_id 
     JOIN products p ON oi.product_id = p.id
     JOIN shops s ON p.shop_id = s.id
-    GROUP BY o.id
+    GROUP BY o.id, u.name
     ORDER BY o.created_at DESC
     LIMIT 5
 ");
@@ -150,7 +146,7 @@ function rp($angka){ return "Rp " . number_format($angka, 0, ',', '.'); }
                             <?php foreach($recent_orders as $row): ?>
                             <tr class="hover:bg-gray-50 transition">
                                 <td class="px-6 py-4 font-medium"><?= $row['invoice_number'] ?></td>
-                                <td class="px-6 py-4 text-gray-600"><?= htmlspecialchars($row['shop_name']) ?></td>
+                                <td class="px-6 py-4 text-gray-600"><?= htmlspecialchars($row['shop_name'] ?? 'Unknown') ?></td>
                                 <td class="px-6 py-4 font-bold"><?= rp($row['grand_total']) ?></td>
                                 <td class="px-6 py-4">
                                     <span class="px-2 py-1 rounded text-xs font-bold 
